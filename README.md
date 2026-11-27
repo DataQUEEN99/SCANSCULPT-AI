@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # SCANSCULPT AI
 
 **Deep Learning-Based Medical Image Reconstruction and Synthetic MRI Damage Analysis Platform**
@@ -240,3 +241,7 @@ When no real MRI dataset is locally present, verify the end-to-end training pipe
 When using BraTS or similar public neuroimaging benchmarks, cite the original authors and comply with their dataset licenses:
 - Menze et al., *"The Multimodal Brain Tumor Image Segmentation Benchmark (BRATS)"*, IEEE Transactions on Medical Imaging, 2015.
 - Bakas et al., *"Advancing The Cancer Genome Atlas glioma MRI collections with expert segmentation labels and radiomic features"*, Scientific Data, 2017.
+=======
+# SCANSCULPT-AI
+AI-Powered MRI Reconstruction Research Platform
+>>>>>>> origin/main
