@@ -1,0 +1,62 @@
+project:
+  name: "SCANSCULPT AI"
+  subtitle: "Deep Learning-Based Medical Image Reconstruction and Synthetic MRI Damage Analysis Platform"
+  version: "1.0.0"
+  seed: 42
+  research_disclaimer: >
+    RESEARCH PROTOTYPE ONLY — NOT FOR CLINICAL DIAGNOSIS OR TREATMENT.
+    Generated pixels are statistical approximations conditioned on surrounding
+    unmasked context and do not recover actual missing patient anatomy.
+
+paths:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  sample_dir: "data/sample"
+  checkpoint_dir: "models/checkpoints"
+  reconstructions_dir: "outputs/reconstructions"
+  reports_dir: "outputs/reports"
+
+data:
+  image_size: 256
+  supported_extensions:
+    - ".png"
+    - ".jpg"
+    - ".jpeg"
+    - ".nii"
+    - ".nii.gz"
+  val_split: 0.2
+  num_workers: 0
+  nifti_default_axis: 2
+  min_foreground_ratio: 0.05
+  normalize_range: [0.0, 1.0]
+
+masking:
+  default_type: "rectangular"
+  mask_ratio_range: [0.10, 0.30]
+  default_num_regions: 1
+  seed: 42
+  mask_value: 0.0
+
+model:
+  architecture: "UNet2D"
+  in_channels: 2
+  out_channels: 1
+  base_filters: 32
+  depth: 4
+  bilinear: true
+  use_batchnorm: true
+
+training:
+  batch_size: 8
+  epochs: 20
+  learning_rate: 0.001
+  weight_decay: 0.00001
+  l1_weight: 1.0
+  masked_l1_weight: 5.0
+  early_stopping_patience: 10
+  device: "auto"
+  save_best_only: false
+
+evaluation:
+  data_range: 1.0
+  ssim_win_size: 7
